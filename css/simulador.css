@@ -64,8 +64,11 @@ nav.sitio a[aria-current="page"] { background: var(--tinta); color: #fff; }
 /* -------------------------------------------------------------- pestañas */
 .pestanas { display: flex; align-items: stretch; gap: 4px 2px; flex-wrap: wrap; padding: 0 24px; background: var(--hoja); border-bottom: 1px solid var(--linea); }
 .proyectos { display: flex; align-items: center; gap: 0; margin: 9px 16px 9px 0; border: 1px solid var(--linea); border-radius: 999px; padding: 3px; background: var(--hoja-2); }
-.proyectos button { border: 0; background: transparent; padding: 5px 13px; border-radius: 999px; cursor: pointer; font-family: var(--t-titulo); font-size: 15.5px; font-weight: 500; color: var(--tinta-2); white-space: nowrap; }
+.proyectos button { border: 0; background: transparent; padding: 7px 16px; border-radius: 999px; cursor: pointer; font-family: var(--t-titulo); font-size: 15.5px; font-weight: 500; color: var(--tinta-2); white-space: nowrap; }
 .proyectos button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+.proyectos button[aria-pressed="false"]:hover { background: #e3f3ea; color: var(--tinta); }
+.proyectos .sub-p { font-family: var(--t-cuerpo); font-size: 12px; opacity: .75; margin-left: 3px; }
+.proyectos { border: 2px solid var(--agua); }
 .pestanas [role="tab"] { border: 0; background: none; cursor: pointer; padding: 13px 14px 11px; font-family: var(--t-titulo); font-size: 17px; font-weight: 500; color: var(--tinta-2); border-bottom: 3px solid transparent; white-space: nowrap; }
 .pestanas [role="tab"] .esp { font-family: var(--t-cuerpo); font-size: 12.5px; color: var(--tinta-3); margin-left: 4px; }
 .pestanas [role="tab"][aria-selected="true"] { color: var(--tinta); border-bottom-color: var(--agua); font-weight: 600; }
