@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Álgebra lineal aplicada al agua: simulador de la macrorred de Santa Marta y las lagunas de estabilización</title>
+<meta name="description" content="Simulador con animaciones en R² y R³ de los dos proyectos de la guía de Álgebra Lineal (Universidad del Magdalena): balance de caudales en la macrorred de acueducto de Santa Marta y remoción de DBO en lagunas de estabilización interconectadas.">
+<meta name="theme-color" content="#13232f">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="lib/fuentes/fuentes.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<link rel="stylesheet" href="css/simulador.css">
+</head>
+<body>
+<a class="saltar" href="#visor">Ir al simulador</a>
+
+<header class="cabecera">
+  <div class="marca">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="9" fill="#13232f"/><path d="M13 11h-4v26h4M35 11h4v26h-4" stroke="#e9eff2" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="17" r="3" fill="#3d8ff0"/><circle cx="30" cy="17" r="3" fill="#5fe0c8"/><circle cx="24" cy="29" r="3" fill="#5fe0c8"/><path d="M18 17L30 17M18 17L24 29M30 17L24 29" stroke="#5fe0c8" stroke-width="1.6"/><path d="M15 35c3-2.6 6-2.6 9 0s6 2.6 9 0" stroke="#2fd6c0" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+    <div>
+      <h1>Álgebra lineal aplicada al agua</h1>
+      <p>Macrorred de Santa Marta y lagunas de estabilización. Simulador con animaciones en R² y R³. Universidad del Magdalena, 2026.</p>
+    </div>
+  </div>
+  <nav class="sitio" aria-label="Documentos del proyecto">
+    <a href="./" aria-current="page">Simulador</a>
+    <a href="manual.html">Manual</a>
+    <a href="#" data-ir="datos">Datos y supuestos</a>
+    <a href="#" data-ir="rep">Informe con QR</a>
+  </nav>
+</header>
+
+<div class="pestanas" role="tablist" aria-label="Proyectos y módulos">
+  <div class="proyectos" role="group" aria-label="Proyecto">
+    <button data-sim="1" aria-pressed="true" title="Balance de caudales en la macrorred de acueducto de Santa Marta">Proyecto 1 · Macrorred</button>
+    <button data-sim="2" aria-pressed="false" title="Remoción de DBO en lagunas de estabilización interconectadas">Proyecto 2 · Lagunas</button>
+  </div>
+  <div id="tabs" style="display:contents"></div>
+  <span class="relleno"></span>
+  <button class="btn-recorrido" id="btn-recorrido" title="Presentación automática de los dos proyectos, útil para grabar el video de la sustentación">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6.4 5v6l4.8-3z" fill="currentColor"/></svg>Recorrido guiado</button>
+</div>
+
+<div id="franja-val" class="franja bien" role="status" hidden></div>
+<div id="banner" class="franja info" role="status" aria-live="polite" hidden></div>
+
+<main id="contenido">
+  <section class="banco" id="banco">
+    <aside class="mando" id="mando" aria-label="Controles"></aside>
+    <div class="visor" id="visor">
+      <div class="lienzo" id="lienzo"></div>
+      <div class="lienzo3d" id="lienzo3d" hidden></div>
+      <div class="gj" id="html-visor" hidden></div>
+      <div class="cajetin" id="cajetin" aria-live="off"></div>
+      <div class="visor-herr" id="visor-herr"></div>
+      <div class="estado-motor" id="estado-motor"><i></i>Cargando…</div>
+      <div class="leyenda" id="leyenda"></div>
+      <div class="ayuda-visor" id="ayuda-visor" hidden></div>
+      <div class="tooltip" id="tooltip" hidden></div>
+      <div class="linea-tiempo">
+        <button class="play" id="t-play" aria-label="Reproducir la animación"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button>
+        <input type="range" id="t-rango" min="0" max="1" step="0.001" value="1" aria-label="Instante de la animación">
+        <span class="t-val" id="t-val">τ = 1</span>
+        <label class="vel" title="Velocidad de la animación; entre paréntesis, lo que dura cada tramo"><span>Velocidad</span><select id="t-vel" aria-label="Velocidad de la animación"></select></label>
+      </div>
+      <div class="subtitulo" id="subtitulo" hidden>
+        <h3 id="sub-h"></h3>
+        <p id="sub-p"></p>
+        <div class="ctrl"><span id="sub-n"></span><div class="progreso"><i id="sub-barra"></i></div>
+          <button id="sub-ant">Anterior</button><button id="sub-pausa">Pausa</button><button id="sub-sig">Siguiente</button><button id="sub-salir">Salir</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="calculo" id="calculo" aria-label="Ecuaciones y resultados">
+    <div class="hoja-calc" id="hoja"></div>
+    <div class="hoja-lisa" id="prop"></div>
+  </section>
+
+  <section class="modulo-ancho" id="ancho" hidden></section>
+</main>
+
+<footer>
+  <p>Simulador de código abierto en HTML, CSS y JavaScript, con pruebas en Node y scripts de Python que reproducen los resultados. Versión 1.0, diciembre de 2026. Validación interna: <span id="val-txt">pendiente</span>.</p>
+  <p>Basado en la guía «Dos proyectos de aplicación del álgebra lineal al recurso hídrico» (E. G. Chacuto López, Departamento de Matemáticas, Universidad del Magdalena, noviembre de 2026). Datos: ESSMAR E.S.P. (2022a, 2022b) y Correa Restrepo (2008). <a href="manual.html">Manual de usuario</a>.</p>
+  <p>Estilo inspirado en el simulador «Transformaciones lineales en R² y R³» de A. M. Peñaloza Fernández y E. C. M. Wong Lubo (2026). Bibliotecas: three.js r128, KaTeX 0.16 y qrcode-generator 1.4.4 de Kazuhiko Arase (licencia MIT); fuentes Barlow (licencia SIL OFL). «QR Code» es marca registrada de DENSO WAVE INCORPORATED.</p>
+</footer>
+
+<div class="informe-imp" id="informe-imp"></div>
+
+<script src="lib/three/three.min.js"></script>
+<script src="lib/three/OrbitControls.js"></script>
+<script src="lib/three/CSS2DRenderer.js"></script>
+<script src="lib/three/ConvexHull.js"></script>
+<script src="lib/three/ConvexGeometry.js"></script>
+<script src="lib/katex/katex.min.js"></script>
+<script src="lib/qrcode.js"></script>
+
+<script src="js/ecuaciones/algebra.js"></script>
+<script src="js/ecuaciones/formato.js"></script>
+<script src="js/ecuaciones/proyecto1.js"></script>
+<script src="js/ecuaciones/proyecto2.js"></script>
+<script src="js/ecuaciones/referencia.js"></script>
+<script src="js/grafico/animacion.js"></script>
+<script src="js/grafico/vista2d.js"></script>
+<script src="js/grafico/escena3d.js"></script>
+<script src="js/app/validar.js"></script>
+<script src="js/app/ui.js"></script>
+<script src="js/app/p1-comun.js"></script>
+<script src="js/app/p1-red.js"></script>
+<script src="js/app/p1-gj.js"></script>
+<script src="js/app/p1-sol.js"></script>
+<script src="js/app/p1-ene.js"></script>
+<script src="js/app/p2-comun.js"></script>
+<script src="js/app/p2-lag.js"></script>
+<script src="js/app/p2-det.js"></script>
+<script src="js/app/p2-inv.js"></script>
+<script src="js/app/p2-sen.js"></script>
+<script src="js/app/datos.js"></script>
+<script src="js/app/informe.js"></script>
+<script src="js/app/recorrido.js"></script>
+<script src="js/app/principal.js"></script>
+</body>
+</html>

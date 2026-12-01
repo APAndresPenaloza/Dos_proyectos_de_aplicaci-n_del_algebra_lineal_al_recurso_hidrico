@@ -1,0 +1,71 @@
+{
+  "casos": [
+    {
+      "caso": "P1 actual: q_p",
+      "diferencia": 0.0,
+      "ok": true
+    },
+    {
+      "caso": "P1 actual: G_R",
+      "diferencia": 0.0,
+      "ok": true
+    },
+    {
+      "caso": "P1 actual: q por mallas",
+      "diferencia": 7.105427357601002e-15,
+      "ok": true
+    },
+    {
+      "caso": "P1 pozos: q_p",
+      "diferencia": 0.0,
+      "ok": true
+    },
+    {
+      "caso": "P1 pozos: G_R",
+      "diferencia": 0.0,
+      "ok": true
+    },
+    {
+      "caso": "P1 pozos: q por mallas",
+      "diferencia": 5.684341886080802e-14,
+      "ok": true
+    },
+    {
+      "caso": "P2 Tabla 1 · Base (r = 0, α = 0,5): det y C",
+      "diferencia": 0.0,
+      "ok": true
+    },
+    {
+      "caso": "P2 Tabla 1 · Recirculación r = 0,5: det y C",
+      "diferencia": 3.552713678800501e-15,
+      "ok": true
+    },
+    {
+      "caso": "P2 Tabla 1 · Recirculación r = 1: det y C",
+      "diferencia": 7.105427357601002e-15,
+      "ok": true
+    },
+    {
+      "caso": "P2 Tabla 1 · Reparto desigual α = 0,7: det y C",
+      "diferencia": 3.552713678800501e-15,
+      "ok": true
+    },
+    {
+      "caso": "P2 Tabla 1 · Caudal de diseño 62,35 L/s: det y C",
+      "diferencia": 7.105427357601002e-15,
+      "ok": true
+    },
+    {
+      "caso": "P2 Tabla 1 · kᵢ reducidas 30 %: det y C",
+      "diferencia": 1.4210854715202004e-14,
+      "ok": true
+    },
+    {
+      "caso": "P2 r = 0,5: M⁻¹",
+      "diferencia": 1.1102230246251565e-16,
+      "ok": true
+    }
+  ],
+  "maxima_diferencia": 5.684341886080802e-14,
+  "todos_ok": true
+}

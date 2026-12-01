@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de usuario · Simulador de álgebra lineal aplicada al agua</title>
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="lib/fuentes/fuentes.css">
+<link rel="stylesheet" href="css/simulador.css">
+<style>
+  .doc { max-width: 920px; margin: 0 auto; padding: 24px 24px 60px; background: #fff; border-left: 1px solid var(--linea); border-right: 1px solid var(--linea); min-height: 100vh; }
+  .doc h1 { font-size: 34px; margin: 6px 0 4px; }
+  .doc h2 { font-size: 25px; margin: 34px 0 6px; border-bottom: 2px solid var(--agua); padding-bottom: 4px; }
+  .doc h3 { font-size: 19px; margin: 20px 0 4px; }
+  .doc p, .doc li { font-size: 16px; line-height: 1.6; }
+  .doc table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 8px 0 14px; }
+  .doc th, .doc td { border-bottom: 1px solid var(--linea-2); padding: 7px 9px; text-align: left; vertical-align: top; }
+  .doc th { color: var(--tinta-3); font-weight: 500; }
+  .doc code { background: var(--hoja-2); padding: 1px 5px; border-radius: 4px; font-size: 14px; }
+  .doc pre { background: var(--abismo); color: #e9eff2; padding: 12px 14px; border-radius: 6px; overflow-x: auto; font-size: 13.5px; }
+  .indice { columns: 2; font-size: 15px; }
+  .volver { display: inline-block; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<div class="doc">
+<a class="volver" href="./">← Volver al simulador</a>
+<h1>Manual de usuario</h1>
+<p>Simulador con animaciones en R² y R³ para los dos proyectos de la guía <i>Dos proyectos de aplicación del álgebra lineal al recurso hídrico</i> (E. G. Chacuto López, Universidad del Magdalena, 2026): el balance de caudales en la macrorred de acueducto de Santa Marta y la remoción de DBO₅ en las lagunas de estabilización de Santa Fe de Antioquia.</p>
+
+<ul class="indice">
+  <li><a href="#abrir">1. Cómo abrirlo</a></li>
+  <li><a href="#pantalla">2. Partes de la pantalla</a></li>
+  <li><a href="#p1">3. Proyecto 1: módulos</a></li>
+  <li><a href="#p2">4. Proyecto 2: módulos</a></li>
+  <li><a href="#fases">5. Fases de la guía y módulos</a></li>
+  <li><a href="#informe">6. Informe con QR, exportar y enlaces</a></li>
+  <li><a href="#recorrido">7. Recorrido guiado</a></li>
+  <li><a href="#validacion">8. Validación y scripts de Python</a></li>
+  <li><a href="#publicar">9. Publicar en GitHub Pages</a></li>
+  <li><a href="#preguntas">10. Preguntas frecuentes</a></li>
+</ul>
+
+<h2 id="abrir">1. Cómo abrirlo</h2>
+<p>En línea: abra la dirección publicada del simulador. Sin conexión: descomprima la carpeta y abra <code>index.html</code> con doble clic; todas las bibliotecas (three.js, KaTeX, el generador de QR y las fuentes) vienen incluidas. Funciona en Chrome, Edge, Firefox y Safari recientes, en computador y en celular. La vista 3D necesita WebGL.</p>
+
+<h2 id="pantalla">2. Partes de la pantalla</h2>
+<table>
+  <tr><th>Parte</th><th>Para qué sirve</th></tr>
+  <tr><td>Selector de proyecto</td><td>Cambia entre el Proyecto 1 (macrorred) y el Proyecto 2 (lagunas). Cada proyecto conserva sus valores.</td></tr>
+  <tr><td>Pestañas</td><td>Cuatro módulos por proyecto, más «Datos y supuestos» e «Informe con QR».</td></tr>
+  <tr><td>Franja verde</td><td>Resultado de la validación interna: el simulador repite al abrir los 41 resultados numéricos de la guía.</td></tr>
+  <tr><td>Panel izquierdo</td><td>Escenarios de la guía (tarjetas), laboratorio con deslizadores, ejercicios y datos con su fuente.</td></tr>
+  <tr><td>Visor</td><td>La animación. Arriba a la izquierda, el <b>cajetín</b> con la matriz y los números clave; arriba a la derecha, los botones de vista; abajo, la leyenda y la <b>línea de tiempo</b> (▶, deslizador y velocidad 0,25× a 2×). La barra espaciadora reproduce o pausa.</td></tr>
+  <tr><td>Hoja de cálculo</td><td>«¿Qué estás viendo?» y el desarrollo paso a paso con los números actuales: matrices, rangos, determinantes, soluciones y verificaciones.</td></tr>
+  <tr><td>Propiedades</td><td>Resultados con su lectura en ingeniería del agua, y tablas.</td></tr>
+</table>
+<p>En los visores 2D: rueda para acercar, arrastrar para mover, doble clic para encuadrar y cursor sobre nodos, conducciones o lagunas para ver detalles. En los visores 3D: arrastrar para girar, rueda para acercar y clic derecho para desplazar.</p>
+
+<h2 id="p1">3. Proyecto 1: balance de caudales</h2>
+<h3>Red en planta (R², grafo)</h3>
+<p>El esquema de la Figura 1 con partículas de agua: la velocidad es proporcional al caudal, el grosor del tubo a |q| y el color indica si el agua va a favor (aguamarina) o en contra (naranja) de la flecha de referencia. Se muestran las mallas (vectores de Ker A) y el puente q₅ (violeta). La hoja trae la matriz aumentada [A | b], la consistencia (Teorema 2.5), los rangos, la solución general y la verificación nodo por nodo. Los deslizadores t y u suman vectores de malla: el reparto cambia, los balances no.</p>
+<h3>Gauss–Jordan (paso a paso)</h3>
+<p>Cada tramo de la línea de tiempo es una operación elemental de fila sobre [A | b]: la fila que cambia se sombrea, el pivote se recuadra y los intercambios desplazan las filas. Puede escoger el pivote «como a mano» (primera entrada no nula) o el pivoteo parcial. En la época seca termina en la fila 0 = 624.</p>
+<h3>Espacio de soluciones (R² o R³)</h3>
+<p>Con dos mallas, cada punto del plano (t, u) es una solución; las rectas qₑ = 0 delimitan la región operable (el rectángulo 0 ≤ t ≤ 110, 0 ≤ u ≤ 178). Arrastre el punto. Las elipses son curvas de nivel de la energía Φ. Con los pozos (Ejercicio 2.3) hay tres mallas y la región es un poliedro en R³.</p>
+<h3>Mallas y energía (R³)</h3>
+<p><b>Superficie Φ(t, u)</b>: el paraboloide ½ Σ rₑqₑ², cuya hessiana es G_R = C R Cᵀ. Su mínimo (∇Φ = C R q = 0) es la solución de la ley de mallas (Teorema 2.11). <b>Línea piezométrica</b>: cada nodo a la altura de su carga; los segmentos rojos son los cierres de malla, que solo valen cero en la solución de mallas. «Animar hacia el mínimo» lleva el punto a t = 4,4 y u ≈ 49,78.</p>
+<h3>Escenarios y ejercicios</h3>
+<p>Caudal actual (2.12 y 2.13), época seca (2.14), lluvias (2.15), pozos (Ej. 2.3) y seca con pozos (Ej. 2.6). En los escenarios inconsistentes aparecen el racionamiento λ y la reducción de producción μ, con el botón del valor que equilibra. El panel «Ejercicios de la guía» permite invertir q₅ (Ej. 2.2), imponer q₁ ≤ 300 (Ej. 2.4) y editar o duplicar resistencias (Ej. 2.5).</p>
+
+<h2 id="p2">4. Proyecto 2: lagunas de estabilización</h2>
+<h3>Lagunas en planta (R², a escala)</h3>
+<p>Planta a escala real con el color de cada laguna según su DBO₅ y partículas cuya velocidad es proporcional al caudal. La línea de tiempo resuelve la dinámica Vᵢ dCᵢ/dt = Q (w − Mc)ᵢ: «Desde agua limpia» muestra el arranque y las tarjetas de escenario animan la transición desde el estado anterior. El estado final es la solución de Mc = w. La hoja muestra la calibración (Ej. 3.9), los balances, la matriz y la sustitución hacia adelante (Ej. 3.10).</p>
+<h3>Determinante y Cramer</h3>
+<p>Cuatro animaciones sobre M: desarrollo por cofactores (Ej. 3.11), regla de Cramer (la columna i se reemplaza por w), Lema 3.3 (matriz triangular con r = 0) y dominancia por columnas (Proposición 3.5 y Teorema de Lévy–Desplanques). La hoja incluye la forma cerrada del Ejercicio 3.2.</p>
+<h3>Inversa en R³</h3>
+<p>El cubo unitario se transforma con M⁻¹ (línea de tiempo de I a M⁻¹). Sus aristas son las columnas de M⁻¹, la respuesta de cada laguna a una carga unitaria (Observación 3.8), y su volumen es 1/det M. Todo queda en el octante positivo porque M⁻¹ ≥ 0 (Teorema 3.7). La hoja trae Gauss–Jordan sobre [M | I] y la serie de Neumann.</p>
+<h3>Escenarios y sensibilidad</h3>
+<p>Curvas de Cₑ frente a r, α y Q, y de det M frente a r, con los valores de la Tabla 1 marcados. Incluye el α óptimo (Ej. 3.3), el caudal máximo para un límite C* (Ej. 3.5; el valor de C* es solo un ejemplo, consulte la norma vigente) y la comparación de kᵢ con volúmenes geométricos y con tiempos de retención medidos (Ej. 3.6).</p>
+<h3>Vertimiento directo</h3>
+<p>El panel «Vertimiento directo» agrega una carga W (kg/d) a cualquier laguna. El botón del carrotanque reproduce el Ejemplo 3.12: ΔC₂ ≈ 13,75 mg/L y ΔC₁ = ΔC₃ = 0.</p>
+
+<h2 id="fases">5. Fases de la guía y módulos</h2>
+<table>
+  <tr><th>Fase</th><th>Proyecto 1</th><th>Proyecto 2</th></tr>
+  <tr><td>Modelo</td><td>Red en planta: [A | b] y Lema 2.3</td><td>Lagunas en planta: balances y M</td></tr>
+  <tr><td>Análisis</td><td>Gauss–Jordan; Espacio de soluciones; puentes</td><td>Calibración; Determinante y Cramer</td></tr>
+  <tr><td>Unicidad o teoría</td><td>Mallas y energía (G_R)</td><td>Dominancia; Inversa en R³ (Teoremas 3.4 y 3.7)</td></tr>
+  <tr><td>Escenarios</td><td>Tarjetas: seca, lluvias, pozos</td><td>Tarjetas de la Tabla 1; Escenarios y sensibilidad</td></tr>
+  <tr><td>Informe</td><td colspan="2">Datos y supuestos (crítica); Informe con QR; scripts de Python</td></tr>
+</table>
+<p>La guía recomienda plantear el modelo a mano y usar el simulador para verificar.</p>
+
+<h2 id="informe">6. Informe con QR, exportar y enlaces</h2>
+<p>En «Informe con QR» escriba título, autores y observaciones, escoja los módulos y pulse «Crear informe con QR». El simulador recorre los módulos para tomar capturas y arma una vista imprimible con las matrices, los resultados y dos códigos QR, uno por proyecto, que reabren el simulador con los mismos valores. Use «Imprimir o guardar en PDF». Si abrió el archivo localmente, escriba la dirección pública del simulador para que el QR funcione en el celular.</p>
+<p>«Exportar CSV» y «Exportar JSON» descargan los caudales, las matrices y las concentraciones del estado actual. La dirección del navegador guarda siempre el estado (por ejemplo <code>#sim=1&amp;m=ene&amp;t=4.4&amp;u=49.7778</code>): cópiela para compartir un escenario exacto.</p>
+
+<h2 id="recorrido">7. Recorrido guiado</h2>
+<p>El botón «Recorrido guiado» pone el visor a pantalla completa y recorre 16 pasos de los dos proyectos con subtítulos. Sirve para grabar el video de la sustentación. Puede ir al paso anterior o al siguiente, pausar o salir (también con Esc).</p>
+
+<h2 id="validacion">8. Validación y scripts de Python</h2>
+<p>Al abrir, el simulador comprueba 41 resultados de la guía: rangos, solución particular, puente, región operable, G_R, t y u, caudales de mallas, época seca y de lluvias, pozos, calibración, determinantes, Cramer, M⁻¹, vertimiento y las seis filas de la Tabla 1. Las mismas comprobaciones corren en Node:</p>
+<pre>node --test pruebas/modelos.test.js</pre>
+<p>Los scripts de Python cumplen el entregable 2 de la guía («un archivo de cálculo propio que reproduzca los resultados»):</p>
+<pre>pip install -r python/requirements.txt
+cd python
+python proyecto1_macrorred.py              # forma escalonada exacta con fracciones
+python proyecto1_macrorred.py --esc pozos
+python proyecto2_lagunas.py --r 0.5
+node ../pruebas/exportar_resultados.js
+python validacion_cruzada.py               # Python frente a JavaScript</pre>
+
+<h2 id="publicar">9. Publicar en GitHub Pages</h2>
+<ol>
+  <li>Cree un repositorio y suba todo el contenido de la carpeta (incluida <code>lib/</code>).</li>
+  <li>En <b>Settings → Pages</b> elija <b>Deploy from a branch</b>, rama <code>main</code>, carpeta <code>/ (root)</code> y pulse <b>Save</b>.</li>
+  <li>En uno o dos minutos el simulador queda en <code>https://&lt;usuario&gt;.github.io/&lt;repositorio&gt;/</code>.</li>
+</ol>
+
+<h2 id="preguntas">10. Preguntas frecuentes</h2>
+<p><b>¿Por qué no se mueve el agua en la época seca?</b> Porque el sistema es inconsistente: no existe ninguna distribución de caudales. Active el racionamiento λ.</p>
+<p><b>¿Por qué la solución particular tiene q₄ = q₉ = 0?</b> Porque son las variables libres y la solución particular las toma en cero. Cualquier otra elección también cumple los balances.</p>
+<p><b>¿Qué es la energía Φ?</b> Es una lectura de la ley de mallas como optimización: la solución de mallas minimiza Φ = ½ Σ rₑqₑ². No está en la guía; se agrega para visualizar por qué G_R definida positiva implica solución única.</p>
+<p><b>¿Por qué el modelo predice 95,7 % si se midió 92 %?</b> Es la discusión crítica de la guía: volúmenes prismáticos frente a taludes, zonas muertas, variabilidad entre muestreos, diferencia de caudales afluente y efluente y algas en la DBO total.</p>
+<p><b>¿De dónde salen r₁₀ y r₁₁?</b> La guía no las da; el simulador usa 0,012 m·s/L para poder resolver las mallas del Ejercicio 2.3. Es un supuesto de la aplicación y figura en «Datos y supuestos».</p>
+</div>
+</body>
+</html>
