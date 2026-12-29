@@ -28,7 +28,7 @@ Además: «Datos y supuestos» (trazabilidad del Anexo A y referencias APA 7), �
 |---|---|---|
 | `validar()` al abrir el simulador | 41 (todos los ejemplos numéricos de la guía y la Tabla 1) | todas correctas |
 | Pruebas en Node (`node --test pruebas/modelos.test.js`) | 13 grupos | todas correctas |
-| Validación cruzada Python – JavaScript (`python python/validacion_cruzada.py`) | 10 casos | diferencia máxima 5,7·10⁻¹⁴ |
+| Validación cruzada Python – JavaScript (`python python/validacion_cruzada.py`) | 13 casos | diferencia máxima 5,7·10⁻¹⁴ |
 
 ## Uso
 
@@ -60,6 +60,18 @@ node ../pruebas/exportar_resultados.js && python validacion_cruzada.py
 | `pruebas/` | Pruebas de Node y exportador de resultados |
 | `datos/` | Resultados de JavaScript y validación cruzada |
 | `lib/` | three.js r128, KaTeX 0.16.22, qrcode-generator 1.4.4 y fuentes Barlow (ver `lib/LICENCIAS.md`) |
+
+## Cómo se desarrolla
+
+Con [Spec Kit](https://github.com/github/spec-kit): primero se escribe qué debe hacer, después cómo, y solo entonces se cambia el código.
+
+| Dónde | Qué hay |
+|---|---|
+| [`.specify/memory/constitution.md`](.specify/memory/constitution.md) | Las reglas que todo cambio respeta |
+| [`specs/001-macrorred-y-lagunas/`](specs/001-macrorred-y-lagunas/spec.md) | Qué hace el simulador (`spec.md`), cómo está hecho (`plan.md`) y qué se comprobó (`tasks.md`) |
+| `pruebas/` | Al menos una prueba por cada requisito `FR-xxx` |
+
+`npm test` corre todas las pruebas, también en un navegador si Playwright está instalado. Deben pasar antes de subir un cambio a `main`.
 
 ## Datos y supuestos
 

@@ -30,7 +30,8 @@
       SIM.aviso(`Se cargó la simulación del enlace: ${F.esc(SIM.MODULOS[SIM.est.m].nombre)} · ${SIM.est.sim === 1 ? 'Proyecto 1' : 'Proyecto 2'}.`, 'info', { txt: 'Volver a los casos base', accion: () => { history.replaceState(null, '', location.pathname); location.reload(); } });
     }
     SIM.guardarHash();
-    raiz.addEventListener('hashchange', () => { if (SIM._sinHash) return; });
+    // Al pegar otro enlace en la misma pestaña, el navegador no vuelve a cargar la página: se carga aquí.
+    raiz.addEventListener('hashchange', () => { if (/[#&]sim=/.test(location.hash)) location.reload(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })(window);

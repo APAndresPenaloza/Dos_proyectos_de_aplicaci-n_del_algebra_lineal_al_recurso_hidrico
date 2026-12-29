@@ -4,7 +4,7 @@
   "description": "Simulador con animaciones en R2 y R3 de los proyectos de álgebra lineal aplicada al agua (macrorred de Santa Marta y lagunas de estabilización).",
   "private": true,
   "scripts": {
-    "test": "node --test pruebas/modelos.test.js",
+    "test": "node --test \"pruebas/*.test.js\"",
     "exportar": "node pruebas/exportar_resultados.js"
   }
 }

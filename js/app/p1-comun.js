@@ -180,7 +180,9 @@
       const C = calc();
       if (E1.esc !== 'actual') p.set('esc', E1.esc);
       C.an.nombres.forEach((n, l) => { if (Math.abs(E1.p[l]) > 1e-9) p.set(n, +E1.p[l].toFixed(4)); });
-      if (E1.ajuste !== 'ninguno') { p.set('aj', E1.ajuste); if (E1.ajuste === 'racionar') p.set('lam', +C.R.lambda.toFixed(5)); else p.set('mu', +C.R.mu.toFixed(5)); }
+      // El factor que equilibra no se escribe: redondeado dejaría de equilibrar. Al abrir el enlace se vuelve a calcular.
+      const factor = (k, v, eq) => { if (Math.abs(v - eq) > 1e-5) p.set(k, +v.toFixed(5)); };
+      if (E1.ajuste !== 'ninguno') { p.set('aj', E1.ajuste); if (E1.ajuste === 'racionar') factor('lam', C.R.lambda, C.R.lambdaEq); else factor('mu', C.R.mu, C.R.muEq); }
       if (E1.invertirQ5) p.set('iq5', 1);
       if (E1.capQ1 != null) p.set('cap', E1.capQ1);
       if (E1.r) p.set('r', E1.r.join(','));
@@ -189,12 +191,15 @@
     },
     deHash(p) {
       if (p.get('esc') && P1.ESCENARIOS[p.get('esc')]) E1.esc = p.get('esc');
-      ['t', 'u', 'w'].forEach((n, l) => { if (p.get(n) != null && Number.isFinite(+p.get(n))) E1.p[l] = +p.get(n); });
+      // Un número dañado o fuera de escala se ignora y queda el valor de la guía.
+      const num = (k, a, b) => { const v = p.get(k) ? +p.get(k) : NaN; return v >= a && v <= b ? v : null; };
+      ['t', 'u', 'w'].forEach((n, l) => { const v = num(n, -1e4, 1e4); if (v != null) E1.p[l] = v; });
       if (['racionar', 'producir'].includes(p.get('aj'))) E1.ajuste = p.get('aj');
-      if (p.get('lam')) E1.lambda = +p.get('lam');
-      if (p.get('mu')) E1.mu = +p.get('mu');
+      const R0 = P1.red({ esc: E1.esc }), factor = (k, eq) => { const v = num(k, 0, 100); return v != null && Math.abs(v - eq) > 1e-5 ? v : null; };
+      E1.lambda = factor('lam', R0.lambdaEq);
+      E1.mu = factor('mu', R0.muEq);
       E1.invertirQ5 = p.get('iq5') === '1';
-      if (p.get('cap')) E1.capQ1 = +p.get('cap');
+      E1.capQ1 = num('cap', 0, 1e4);
       if (p.get('r')) { const r = p.get('r').split(',').map(Number); if (r.every(x => x > 0)) E1.r = r; }
       if (p.get('piv') === 'parcial') E1.pivoteo = 'parcial';
       if (p.get('ve') === 'pie') E1.vistaEne = 'pie';

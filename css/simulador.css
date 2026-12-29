@@ -315,6 +315,13 @@ footer p { margin: 6px 0; }
   .gj { padding: 170px 8px 110px; }
   .gj-tabla td { padding: 3px 4px; min-width: 30px; font-size: 12px; }
   .hoja-calc, .hoja-lisa { padding: 14px; }
+  .proyectos { flex-wrap: wrap; border-radius: 20px; margin-right: 0; }
+  .proyectos button { flex: 1 1 auto; }
+  /* Una tabla ancha se desplaza dentro de su recuadro, no la página completa. */
+  .hoja-lisa > div, .modulo-ancho, .modulo-ancho > div, .dos-col > div, .caja { min-width: 0; max-width: 100%; overflow-x: auto; }
+  .modulo-ancho { padding: 16px 14px; }
+  .etq { white-space: normal; }
+  .ref-apa p { overflow-wrap: anywhere; }
   .prop { grid-template-columns: 1fr; }
   .prop .lee { grid-column: 1; }
   .lista-val { columns: 1; }
